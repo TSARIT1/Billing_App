@@ -1,7 +1,13 @@
+import { useRouter } from 'expo-router';
 import React from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-const PartiesScreen = () => {
+const Partis = () => {
+  
+const router = useRouter();
+const goCreate =()=>{
+  router.replace("/(others)/CreatePartis")
+}
   return (
     <View style={styles.mainContainer}>
       <ScrollView contentContainerStyle={styles.container}>
@@ -11,16 +17,22 @@ const PartiesScreen = () => {
           <TouchableOpacity style={styles.filterButton}><Text>Category ⮟</Text></TouchableOpacity>
           <TouchableOpacity style={styles.filterButton}><Text>Filter By ⮟</Text></TouchableOpacity>
         </View>
+
         <View style={styles.adCard}>
-          <Text style={{fontWeight: 'bold'}}>Grow you bussiness 100x using Whatsapp Marketing</Text>
+          <Text style={{fontWeight: 'bold'}}>Grow your business 100x using Whatsapp Marketing</Text>
         </View>
+
         <View style={styles.partyCard}>
           <Text style={styles.title}>Cash Sale</Text>
           <Text style={styles.amount}>₹ 0.0</Text>
           <Text style={styles.subtitle}>Customer</Text>
         </View>
       </ScrollView>
-      <TouchableOpacity style={styles.createPartyButton}>
+
+      <TouchableOpacity 
+        style={styles.createPartyButton}
+        onPress={goCreate}
+      >
         <Text style={styles.buttonText}>+ Create Party</Text>
       </TouchableOpacity>
     </View>
@@ -51,4 +63,4 @@ const styles = StyleSheet.create({
   buttonText: { color: '#fff', fontWeight: 'bold', fontSize: 16 },
 });
 
-export default PartiesScreen;
+export default Partis;
